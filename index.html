@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="uz_j2c_UOuyTXyW6W87egnN8gHCyfSqm3kyY_XEx62w" />
+  <title>Free TDEE Calculator — Find Your Daily Calorie Burn</title>
+  <meta name="description" content="Free TDEE calculator using the Mifflin-St Jeor equation. Find how many calories your body burns daily. Science-backed. No sign-up needed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://pl29627367.effectivecpmnetwork.com/ac/27/45/ac27452f559e8fad64d8d6406362e215.js" defer></script>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --green:#16A34A;--green-dk:#15803D;--green-lt:#F0FDF4;
+      --dark:#0F172A;--slate-700:#334155;--slate-500:#64748B;
+      --slate-200:#E2E8F0;--slate-100:#F1F5F9;--slate-50:#F8FAFC;
+      --white:#FFF;--radius:16px;
+      --shadow:0 1px 3px rgba(15,23,42,.06),0 12px 40px rgba(15,23,42,.06);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--slate-50);color:var(--dark);line-height:1.65;font-size:15px}
+    .container{max-width:1140px;margin:0 auto;padding:0 24px}
+    a{color:inherit;text-decoration:none}
+
+    header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--slate-200)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{font-size:22px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+    .logo span{color:var(--dark)}
+    .nav-links{display:flex;gap:20px;font-size:14px;font-weight:600;color:var(--slate-700)}
+    .nav-links a:hover{color:var(--green)}
+    .nav-cta{padding:8px 16px;background:var(--green);color:#fff;border-radius:10px;font-size:13px;font-weight:700}
+    .nav-cta:hover{background:var(--green-dk)}
+
+    .hero{padding:48px 0 32px;text-align:center;background:linear-gradient(165deg,var(--green-lt) 0%,var(--slate-50) 55%)}
+    .hero .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--green-dk);background:var(--white);border:1px solid #BBF7D0;padding:6px 14px;border-radius:20px;margin-bottom:16px}
+    .hero h1{font-size:clamp(28px,4.5vw,42px);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:12px}
+    .hero p{max-width:640px;margin:0 auto;font-size:16px;color:var(--slate-500)}
+
+    .ad-top,.ad-bottom{display:flex;justify-content:center;margin:28px 0;min-height:90px}
+    .ad-bottom{min-height:50px;margin:40px 0 32px}
+    .ad-sidebar{min-height:250px;border-radius:var(--radius);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;background:var(--white);border:1px solid var(--slate-200)}
+
+    .main-grid{display:grid;grid-template-columns:1fr 300px;gap:32px;margin-bottom:48px}
+    .card{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:28px}
+    .card h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+    .card .sub{font-size:14px;color:var(--slate-500);margin-bottom:24px}
+
+    .section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--green-dk);margin:24px 0 12px}
+    .section-label:first-of-type{margin-top:0}
+
+    .toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .toggle-btn{padding:10px 18px;border:2px solid var(--slate-200);border-radius:10px;background:var(--white);font-family:inherit;font-size:13px;font-weight:600;color:var(--slate-700);cursor:pointer;transition:.15s}
+    .toggle-btn:hover{border-color:var(--green);color:var(--green-dk)}
+    .toggle-btn.active{background:var(--green);color:var(--white);border-color:var(--green)}
+
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+    .field{margin-bottom:16px}
+    .field label{display:block;font-size:13px;font-weight:600;color:var(--slate-700);margin-bottom:7px}
+    .input{width:100%;padding:12px 14px;border:1px solid var(--slate-200);border-radius:12px;font-family:inherit;font-size:15px;background:var(--slate-50);outline:none;transition:.15s}
+    .input:focus{border-color:var(--green);background:var(--white);box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+    .imp-row{display:flex;gap:10px}
+    .imp-row .input{flex:1}
+    .met-only,.imp-only{display:none}
+    body.unit-met .met-only{display:block}
+    body.unit-imp .imp-only{display:block}
+    body.unit-imp .imp-only.flex{display:flex}
+
+    .activity-cards{display:flex;flex-direction:column;gap:8px}
+    .activity-card{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:2px solid var(--slate-200);border-radius:14px;cursor:pointer;transition:.15s;background:var(--white)}
+    .activity-card:hover{border-color:var(--green);background:var(--green-lt)}
+    .activity-card.active{border-color:var(--green);background:var(--green-lt)}
+    .activity-card .emoji{font-size:24px;line-height:1;flex-shrink:0}
+    .activity-card .radio{width:18px;height:18px;border:2px solid var(--slate-200);border-radius:50%;flex-shrink:0;margin-top:4px;position:relative}
+    .activity-card.active .radio{border-color:var(--green);background:var(--green)}
+    .activity-card.active .radio::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:var(--white);border-radius:50%}
+    .activity-card strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
+    .activity-card span{font-size:12px;color:var(--slate-500);line-height:1.5}
+
+    .btn-calc{width:100%;padding:16px;background:linear-gradient(135deg,var(--green),var(--green-dk));color:var(--white);border:none;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;transition:transform .15s;box-shadow:0 6px 20px rgba(22,163,74,.25)}
+    .btn-calc:hover{transform:translateY(-1px)}
+
+    .result-panel{display:none;margin-top:28px;padding-top:28px;border-top:2px dashed var(--slate-200)}
+    .result-banner{background:linear-gradient(135deg,var(--dark),#1E293B);color:var(--white);border-radius:16px;padding:32px;text-align:center;margin-bottom:24px}
+    .result-banner .big{font-size:48px;font-weight:800;line-height:1}
+    .result-banner .lbl{font-size:14px;opacity:.9;margin-top:8px}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+    .stat-box{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:16px;text-align:center}
+    .stat-box .lbl{font-size:10px;color:var(--slate-500);text-transform:uppercase;letter-spacing:.05em}
+    .stat-box .val{font-size:20px;font-weight:800;color:var(--green-dk);margin-top:6px}
+
+    .info-box{background:var(--green-lt);border-left:4px solid var(--green);padding:18px;border-radius:12px;font-size:14px;color:var(--slate-700);margin:16px 0}
+    .info-box h4{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--dark)}
+    .formula-box{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:18px;font-family:ui-monospace,monospace;font-size:13px;line-height:1.8;margin:14px 0}
+
+    table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+    th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--slate-200)}
+    th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--slate-500);background:var(--slate-50)}
+    tr:last-child td{border-bottom:none}
+
+    .faq-item{padding:18px 0;border-bottom:1px solid var(--slate-200)}
+    .faq-item:last-child{border-bottom:none}
+    .faq-item h4{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--dark)}
+    .faq-item p{font-size:14px;color:var(--slate-500);line-height:1.65}
+
+    .sidebar{display:flex;flex-direction:column;gap:24px}
+    .sidebar-card{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius);padding:24px}
+    .sidebar-card h3{font-size:16px;font-weight:700;margin-bottom:12px}
+    .sidebar-card p,.sidebar-card li{font-size:13px;color:var(--slate-500);line-height:1.6}
+    .sidebar-card ul{margin-left:16px;margin-top:8px}
+
+    footer{background:var(--white);border-top:1px solid var(--slate-200);padding:36px 0;text-align:center;font-size:13px;color:var(--slate-500)}
+
+    @media(max-width:900px){
+      .main-grid{grid-template-columns:1fr}
+      .sidebar{order:-1}
+      .stat-row{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body class="unit-met">
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo">TDEE<span>Calc</span></a>
+    <nav class="nav-links">
+      <a href="#calculator">Calculator</a>
+      <a href="#explained">Learn</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#calculator" class="nav-cta">Calculate Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">Science-Backed · No Sign-Up</div>
+    <h1>Free TDEE Calculator</h1>
+    <p>Find out how many calories your body burns every day, in 30 seconds. Science-backed. No sign-up needed.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="ad-top">
+    <script>atOptions={'key':'b31a21d357a574f5abfe948e08497cc3','format':'iframe','height':90,'width':728,'params':{}};</script>
+    <script src="https://www.highperformanceformat.com/b31a21d357a574f5abfe948e08497cc3/invoke.js"></script>
+    <script data-cfasync="false" src="https://adsterra-xxx1.js"></script>
+  </div>
+
+  <div class="main-grid">
+    <div class="content">
+      <div class="card" id="calculator">
+        <h2>Calculate Your TDEE</h2>
+        <p class="sub">Enter your stats below. We use the Mifflin-St Jeor equation — the most accurate BMR formula used by modern nutrition research.</p>
+
+        <div class="section-label">Gender</div>
+        <div class="toggle-row" id="genderRow">
+          <button type="button" class="toggle-btn active" data-gender="male">Male</button>
+          <button type="button" class="toggle-btn" data-gender="female">Female</button>
+        </div>
+
+        <div class="section-label">Units</div>
+        <div class="toggle-row" id="unitRow">
+          <button type="button" class="toggle-btn active" data-unit="met">kg / cm</button>
+          <button type="button" class="toggle-btn" data-unit="imp">lbs / ft-in</button>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="age">Age</label>
+            <input class="input" id="age" type="number" min="15" max="80" value="30" placeholder="Years">
+          </div>
+          <div class="field met-only">
+            <label for="weightKg">Weight (kg)</label>
+            <input class="input" id="weightKg" type="number" step="0.1" value="70">
+          </div>
+          <div class="field imp-only">
+            <label for="weightLb">Weight (lbs)</label>
+            <input class="input" id="weightLb" type="number" step="0.1" value="154">
+          </div>
+        </div>
+
+        <div class="met-only">
+          <div class="field">
+            <label for="heightCm">Height (cm)</label>
+            <input class="input" id="heightCm" type="number" value="175">
+          </div>
+        </div>
+        <div class="imp-only">
+          <div class="field">
+            <label>Height</label>
+            <div class="imp-row flex">
+              <input class="input" id="htFt" type="number" min="4" max="7" value="5" placeholder="ft">
+              <input class="input" id="htIn" type="number" min="0" max="11" value="9" placeholder="in">
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">Activity Level</div>
+        <div class="activity-cards" id="activityCards">
+          <div class="activity-card active" data-factor="1.2">
+            <span class="emoji">🪑</span>
+            <span class="radio"></span>
+            <div><strong>Sedentary</strong><span>Desk job, little exercise — multiplier 1.2</span></div>
+          </div>
+          <div class="activity-card" data-factor="1.375">
+            <span class="emoji">🚶</span>
+            <span class="radio"></span>
+            <div><strong>Light</strong><span>1–3 days/week — multiplier 1.375</span></div>
+          </div>
+          <div class="activity-card" data-factor="1.55">
+            <span class="emoji">🏃</span>
+            <span class="radio"></span>
+            <div><strong>Moderate</strong><span>3–5 days/week — multiplier 1.55</span></div>
+          </div>
+          <div class="activity-card" data-factor="1.725">
+            <span class="emoji">🏋️</span>
+            <span class="radio"></span>
+            <div><strong>Heavy</strong><span>6–7 days/week — multiplier 1.725</span></div>
+          </div>
+          <div class="activity-card" data-factor="1.9">
+            <span class="emoji">⚡</span>
+            <span class="radio"></span>
+            <div><strong>Athlete</strong><span>2× per day / physical job — multiplier 1.9</span></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-calc" id="calcBtn">Calculate My TDEE</button>
+
+        <div class="result-panel" id="results">
+          <div class="result-banner">
+            <div class="big" id="resTdee">—</div>
+            <div class="lbl">Daily Calories (TDEE) — Maintenance</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">BMR</div><div class="val" id="resBmr">—</div></div>
+            <div class="stat-box"><div class="lbl">Fat Loss (~−500)</div><div class="val" id="resCut">—</div></div>
+            <div class="stat-box"><div class="lbl">Muscle Gain (~+300)</div><div class="val" id="resBulk">—</div></div>
+          </div>
+          <div class="info-box">
+            <h4>Your Result</h4>
+            <p id="resInsight">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="explained">
+        <h2>TDEE Explained</h2>
+        <p class="sub">Total Daily Energy Expenditure (TDEE) is the total number of calories your body burns in a day.</p>
+        <p style="font-size:14px;color:var(--slate-500);margin-bottom:16px">It combines your Basal Metabolic Rate (BMR) — the energy you need at complete rest — with the calories burned through physical activity, digestion, and daily movement. Knowing your TDEE is the foundation of any effective nutrition plan, whether you want to lose fat, build muscle, or maintain your weight.</p>
+
+        <h3 style="font-size:17px;font-weight:700;margin:20px 0 12px">The Formula: Mifflin-St Jeor Equation</h3>
+        <p style="font-size:14px;color:var(--slate-500);margin-bottom:12px">TDEE = BMR × Activity Factor</p>
+        <div class="formula-box">
+          BMR<sub>male</sub> = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5<br>
+          BMR<sub>female</sub> = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161
+        </div>
+
+        <h3 style="font-size:17px;font-weight:700;margin:24px 0 12px">Activity Factor Reference Table</h3>
+        <table>
+          <thead><tr><th>Activity Level</th><th>Multiplier</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Sedentary</td><td>1.2</td><td>Little or no exercise, desk job. You spend most of the day sitting.</td></tr>
+            <tr><td>Light</td><td>1.375</td><td>Light exercise or sports 1–3 days per week. E.g. casual walking, light yoga.</td></tr>
+            <tr><td>Moderate</td><td>1.55</td><td>Moderate exercise 3–5 days per week. E.g. jogging, cycling, swimming.</td></tr>
+            <tr><td>Heavy</td><td>1.725</td><td>Hard exercise 6–7 days per week. E.g. intense weightlifting, HIIT, sports training.</td></tr>
+            <tr><td>Athlete</td><td>1.9</td><td>Very hard exercise, training twice per day, or a physically demanding job.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h4>What is TDEE?</h4>
+          <p>TDEE stands for Total Daily Energy Expenditure. It is the total number of calories your body burns in one day, including your basal metabolic rate, physical activity, and the thermic effect of food. Your TDEE determines how many calories you need to eat to maintain, lose, or gain weight.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How is TDEE calculated?</h4>
+          <p>TDEE is calculated by first determining your Basal Metabolic Rate (BMR) using the Mifflin-St Jeor equation, then multiplying it by an activity factor that reflects your exercise habits. The formula is: TDEE = BMR × Activity Factor. This calculator uses the Mifflin-St Jeor equation because it is considered the most accurate BMR formula by modern nutrition research.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What is BMR and how is it different from TDEE?</h4>
+          <p>BMR (Basal Metabolic Rate) is the number of calories your body needs to perform basic life-sustaining functions like breathing, circulation, and cell production while completely at rest. TDEE includes your BMR plus all additional calories burned through exercise, walking, digestion, and daily activities. BMR typically accounts for 60–75% of your TDEE.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How do I choose my activity level?</h4>
+          <p>Choose Sedentary if you have a desk job and do little to no exercise. Choose Light if you exercise 1–3 times per week. Choose Moderate if you exercise 3–5 times per week at a moderate intensity. Choose Heavy if you do intense exercise 6–7 days per week. Choose Athlete if you train twice daily or have a physically demanding job. When in doubt, it's better to slightly underestimate your activity level.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h3>Quick Tips</h3>
+        <ul>
+          <li>Eat at TDEE to maintain weight</li>
+          <li>Subtract 300–500 cal for fat loss</li>
+          <li>Add 200–300 cal for lean bulk</li>
+          <li>Recalculate every 10–15 lbs change</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Why Mifflin-St Jeor?</h3>
+        <p>Research shows the Mifflin-St Jeor equation predicts BMR within 10% of measured values for most adults — more accurate than Harris-Benedict for modern populations.</p>
+      </div>
+      <div class="ad-sidebar">
+        <script>atOptions={'key':'5b2625d96c11d7b599cea160717bc0f6','format':'iframe','height':250,'width':300,'params':{}};</script>
+        <script src="https://www.highperformanceformat.com/5b2625d96c11d7b599cea160717bc0f6/invoke.js"></script>
+        <script data-cfasync="false" src="https://adsterra-xxx2.js"></script>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ad-bottom">
+    <script>atOptions={'key':'5a3667e1a909df26029e97d7d01cf2b5','format':'iframe','height':50,'width':320,'params':{}};</script>
+    <script src="https://www.highperformanceformat.com/5a3667e1a909df26029e97d7d01cf2b5/invoke.js"></script>
+    <script data-cfasync="false" src="https://adsterra-xxx3.js"></script>
+  </div>
+</div>
+
+<footer>
+  <div class="container">&copy; 2026 TDEECalc — Free TDEE Calculator · Educational purposes only. Not medical advice.</div>
+</footer>
+
+<script>
+(function(){
+  let gender='male', unit='met', activityFactor=1.2;
+
+  document.querySelectorAll('#genderRow .toggle-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      gender=btn.dataset.gender;
+      document.querySelectorAll('#genderRow .toggle-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    };
+  });
+
+  document.querySelectorAll('#unitRow .toggle-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      unit=btn.dataset.unit;
+      document.body.className=unit==='met'?'unit-met':'unit-imp';
+      document.querySelectorAll('#unitRow .toggle-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    };
+  });
+
+  document.querySelectorAll('#activityCards .activity-card').forEach(card=>{
+    card.onclick=()=>{
+      activityFactor=parseFloat(card.dataset.factor);
+      document.querySelectorAll('#activityCards .activity-card').forEach(c=>c.classList.remove('active'));
+      card.classList.add('active');
+    };
+  });
+
+  function getWeightKg(){
+    if(unit==='met') return parseFloat(document.getElementById('weightKg').value)||0;
+    return (parseFloat(document.getElementById('weightLb').value)||0)*0.453592;
+  }
+  function getHeightCm(){
+    if(unit==='met') return parseFloat(document.getElementById('heightCm').value)||0;
+    const ft=parseFloat(document.getElementById('htFt').value)||0;
+    const inch=parseFloat(document.getElementById('htIn').value)||0;
+    return (ft*12+inch)*2.54;
+  }
+
+  function calcBmr(wKg,hCm,age){
+    if(gender==='male') return 10*wKg+6.25*hCm-5*age+5;
+    return 10*wKg+6.25*hCm-5*age-161;
+  }
+
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+
+  document.getElementById('calcBtn').onclick=function(){
+    const age=parseFloat(document.getElementById('age').value)||30;
+    const wKg=getWeightKg(), hCm=getHeightCm();
+    if(wKg<30||hCm<120||age<15){
+      alert('Please enter valid age (15+), weight and height.');
+      return;
+    }
+    const bmr=calcBmr(wKg,hCm,age);
+    const tdee=Math.round(bmr*activityFactor);
+    const cut=Math.max(1200, tdee-500);
+    const bulk=tdee+300;
+
+    document.getElementById('resTdee').textContent=fmt(tdee)+' kcal';
+    document.getElementById('resBmr').textContent=fmt(Math.round(bmr))+' kcal';
+    document.getElementById('resCut').textContent=fmt(cut)+' kcal';
+    document.getElementById('resBulk').textContent=fmt(bulk)+' kcal';
+    document.getElementById('resInsight').textContent=
+      'Your BMR is '+fmt(Math.round(bmr))+' kcal/day (calories at complete rest). '+
+      'With your activity level (×'+activityFactor+'), your TDEE is '+fmt(tdee)+' kcal/day. '+
+      'Eat '+fmt(cut)+' cal for fat loss or '+fmt(bulk)+' cal for lean muscle gain.';
+
+    const panel=document.getElementById('results');
+    panel.style.display='block';
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+})();
+</script>
+</body>
+</html>
